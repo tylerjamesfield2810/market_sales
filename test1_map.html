@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+        <script>
+            L_NO_TOUCH = false;
+            L_DISABLE_3D = false;
+        </script>
+    
+    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
+    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_c74b91964764c7d23c15611c08e6b0ca {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.5/d3.min.js"></script>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_c74b91964764c7d23c15611c08e6b0ca" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_c74b91964764c7d23c15611c08e6b0ca = L.map(
+                "map_c74b91964764c7d23c15611c08e6b0ca",
+                {
+                    center: [51.642665870492536, -1.6559224513099524],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 6,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_c74b91964764c7d23c15611c08e6b0ca);
+
+            
+
+        
+    
+            var tile_layer_774cc3f85674b80fa0a53861244ccb20 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_774cc3f85674b80fa0a53861244ccb20.addTo(map_c74b91964764c7d23c15611c08e6b0ca);
+        
+    
+    var color_map_15af3dd53dd9106282d9d1d55983c1b5 = {};
+
+    
+    color_map_15af3dd53dd9106282d9d1d55983c1b5.color = d3.scale.threshold()
+              .domain([-53.0, -52.79592518370073, -52.59185036740147, -52.3877755511022, -52.18370073480294, -51.97962591850367, -51.77555110220441, -51.57147628590514, -51.36740146960588, -51.16332665330661, -50.95925183700735, -50.75517702070808, -50.55110220440882, -50.34702738810955, -50.142952571810284, -49.93887775551102, -49.734802939211754, -49.53072812291249, -49.326653306613224, -49.12257849031396, -48.918503674014694, -48.71442885771543, -48.510354041416164, -48.3062792251169, -48.102204408817634, -47.89812959251837, -47.694054776219104, -47.489979959919836, -47.285905143620575, -47.081830327321306, -46.877755511022045, -46.673680694722776, -46.469605878423515, -46.265531062124246, -46.061456245824985, -45.85738142952572, -45.65330661322645, -45.44923179692719, -45.245156980627925, -45.04108216432866, -44.83700734802939, -44.63293253173013, -44.428857715430865, -44.2247828991316, -44.02070808283233, -43.81663326653307, -43.6125584502338, -43.40848363393454, -43.20440881763527, -43.000334001336, -42.79625918503674, -42.59218436873748, -42.38810955243821, -42.18403473613894, -41.97995991983968, -41.77588510354041, -41.57181028724115, -41.36773547094188, -41.16366065464262, -40.95958583834335, -40.75551102204409, -40.55143620574482, -40.34736138944556, -40.14328657314629, -39.93921175684703, -39.73513694054776, -39.53106212424849, -39.32698730794923, -39.12291249164997, -38.9188376753507, -38.71476285905143, -38.51068804275217, -38.3066132264529, -38.10253841015364, -37.89846359385437, -37.694388777555105, -37.49031396125584, -37.28623914495658, -37.08216432865731, -36.878089512358045, -36.67401469605878, -36.46993987975952, -36.265865063460254, -36.061790247160985, -35.857715430861724, -35.653640614562455, -35.449565798263194, -35.245490981963925, -35.04141616566466, -34.837341349365396, -34.633266533066134, -34.429191716766866, -34.2251169004676, -34.021042084168336, -33.816967267869074, -33.612892451569806, -33.40881763527054, -33.204742818971276, -33.00066800267201, -32.796593186372746, -32.59251837007348, -32.38844355377421, -32.18436873747495, -31.980293921175683, -31.776219104876418, -31.57214428857715, -31.368069472277888, -31.163994655978623, -30.959919839679355, -30.755845023380093, -30.551770207080825, -30.34769539078156, -30.1436205744823, -29.93954575818303, -29.735470941883765, -29.5313961255845, -29.327321309285235, -29.123246492985967, -28.919171676686705, -28.71509686038744, -28.511022044088172, -28.30694722778891, -28.102872411489642, -27.898797595190377, -27.694722778891116, -27.490647962591847, -27.286573146292582, -27.082498329993317, -26.878423513694052, -26.674348697394787, -26.470273881095522, -26.266199064796258, -26.06212424849699, -25.858049432197728, -25.653974615898463, -25.449899799599194, -25.245824983299933, -25.041750167000664, -24.8376753507014, -24.633600534402138, -24.42952571810287, -24.225450901803605, -24.02137608550434, -23.817301269205075, -23.613226452905806, -23.409151636606545, -23.20507682030728, -23.00100200400801, -22.79692718770875, -22.59285237140948, -22.388777555110217, -22.184702738810955, -21.980627922511687, -21.776553106212422, -21.572478289913157, -21.368403473613892, -21.164328657314627, -20.960253841015366, -20.756179024716097, -20.55210420841683, -20.34802939211756, -20.1439545758183, -19.939879759519037, -19.73580494321977, -19.531730126920507, -19.32765531062124, -19.12358049432197, -18.91950567802271, -18.715430861723448, -18.51135604542418, -18.30728122912491, -18.10320641282565, -17.89913159652638, -17.69505678022712, -17.490981963927858, -17.286907147628582, -17.08283233132932, -16.87875751503006, -16.67468269873079, -16.47060788243153, -16.26653306613226, -16.062458249832993, -15.858383433533731, -15.65430861723447, -15.450233800935202, -15.246158984635933, -15.042084168336672, -14.838009352037403, -14.633934535738142, -14.42985971943888, -14.225784903139605, -14.021710086840343, -13.817635270541082, -13.613560454241814, -13.409485637942552, -13.205410821643277, -13.001336005344015, -12.797261189044754, -12.593186372745485, -12.389111556446224, -12.185036740146955, -11.980961923847687, -11.776887107548426, -11.572812291249164, -11.368737474949896, -11.164662658650627, -10.960587842351366, -10.756513026052097, -10.552438209752836, -10.348363393453575, -10.144288577154299, -9.940213760855038, -9.736138944555776, -9.532064128256508, -9.327989311957246, -9.123914495657978, -8.91983967935871, -8.715764863059448, -8.511690046760187, -8.307615230460918, -8.10354041416165, -7.899465597862388, -7.69539078156312, -7.491315965263858, -7.287241148964597, -7.083166332665321, -6.87909151636606, -6.675016700066799, -6.47094188376753, -6.266867067468262, -6.062792251169, -5.858717434869732, -5.65464261857047, -5.450567802271209, -5.246492985971933, -5.042418169672672, -4.838343353373411, -4.634268537074142, -4.430193720774881, -4.226118904475612, -4.022044088176344, -3.8179692718770823, -3.613894455577821, -3.4098196392785525, -3.205744822979284, -3.0016700066800226, -2.797595190380754, -2.5935203740814927, -2.3894455577822313, -2.1853707414829557, -1.9812959251836944, -1.777221108884433, -1.5731462925851645, -1.369071476285903, -1.1649966599866346, -0.9609218436873661, -0.7568470273881047, -0.5527722110888433, -0.34869739478957484, -0.14462257849030635, 0.05945223780895503, 0.2635270541082235, 0.4676018704074849, 0.6716766867067463, 0.8757515030060219, 1.0798263193052833, 1.2839011356045447, 1.4879759519038132, 1.6920507682030745, 1.896125584502343, 2.1002004008016115, 2.304275217100873, 2.5083500334001343, 2.712424849699403, 2.9164996659986713, 3.1205744822979327, 3.324649298597201, 3.5287241148964625, 3.732798931195724, 3.9368737474949995, 4.140948563794261, 4.345023380093522, 4.549098196392791, 4.753173012692052, 4.957247828991321, 5.161322645290589, 5.3653974615898505, 5.569472277889112, 5.7735470941883875, 5.977621910487649, 6.18169672678691, 6.385771543086179, 6.58984635938544, 6.793921175684709, 6.997995991983977, 7.2020708082832385, 7.4061456245825, 7.610220440881768, 7.814295257181037, 8.018370073480298, 8.222444889779567, 8.426519706078828, 8.63059452237809, 8.834669338677365, 9.038744154976627, 9.242818971275888, 9.446893787575156, 9.650968603874418, 9.855043420173686, 10.059118236472955, 10.263193052772216, 10.467267869071478, 10.671342685370746, 10.875417501670015, 11.079492317969269, 11.283567134268537, 11.487641950567806, 11.691716766867074, 11.895791583166343, 12.099866399465597, 12.30394121576488, 12.508016032064134, 12.712090848363403, 12.916165664662671, 13.120240480961925, 13.324315297261194, 13.528390113560462, 13.732464929859717, 13.936539746158985, 14.140614562458254, 14.344689378757522, 14.54876419505679, 14.752839011356059, 14.956913827655313, 15.160988643954582, 15.36506346025385, 15.569138276553105, 15.773213092852373, 15.977287909151642, 16.181362725450896, 16.38543754175018, 16.589512358049447, 16.7935871743487, 16.99766199064797, 17.20173680694724, 17.405811623246493, 17.60988643954576, 17.81396125584503, 18.018036072144284, 18.222110888443552, 18.426185704742835, 18.63026052104209, 18.834335337341358, 19.038410153640626, 19.24248496993988, 19.44655978623915, 19.650634602538418, 19.854709418837672, 20.05878423513694, 20.26285905143621, 20.466933867735477, 20.671008684034746, 20.875083500334014, 21.07915831663327, 21.283233132932537, 21.487307949231806, 21.69138276553106, 21.89545758183033, 22.099532398129597, 22.30360721442885, 22.507682030728134, 22.711756847027402, 22.915831663326657, 23.119906479625925, 23.323981295925194, 23.528056112224448, 23.732130928523716, 23.936205744822985, 24.14028056112224, 24.344355377421508, 24.54843019372079, 24.752505010020045, 24.956579826319313, 25.16065464261858, 25.364729458917836, 25.568804275217104, 25.772879091516373, 25.97695390781564, 26.181028724114896, 26.38510354041418, 26.589178356713447, 26.7932531730127, 26.99732798931197, 27.201402805611238, 27.405477621910492, 27.60955243820976, 27.81362725450903, 28.017702070808284, 28.221776887107552, 28.425851703406835, 28.62992651970609, 28.834001336005358, 29.038076152304626, 29.24215096860388, 29.44622578490315, 29.650300601202417, 29.85437541750167, 30.05845023380094, 30.26252505010021, 30.466599866399477, 30.670674682698746, 30.874749498998014, 31.07882431529727, 31.282899131596537, 31.486973947895805, 31.69104876419506, 31.895123580494328, 32.0991983967936, 32.30327321309285, 32.50734802939213, 32.7114228456914, 32.915497661990656, 33.119572478289925, 33.32364729458919, 33.52772211088845, 33.731796927187716, 33.935871743486985, 34.13994655978624, 34.34402137608551, 34.54809619238479, 34.752171008684044, 34.95624582498331, 35.16032064128258, 35.364395457581836, 35.568470273881104, 35.77254509018037, 35.97661990647963, 36.180694722778895, 36.384769539078164, 36.58884435537743, 36.7929191716767, 36.99699398797597, 37.201068804275224, 37.40514362057449, 37.60921843687376, 37.813293253173015, 38.01736806947228, 38.22144288577155, 38.425517702070806, 38.62959251837009, 38.83366733466936, 39.03774215096861, 39.24181696726788, 39.44589178356715, 39.6499665998664, 39.85404141616567, 40.05811623246494, 40.262191048764194, 40.46626586506348, 40.670340681362745, 40.874415497662, 41.07849031396127, 41.28256513026054, 41.48663994655979, 41.69071476285906, 41.89478957915833, 42.09886439545758, 42.30293921175685, 42.50701402805613, 42.71108884435539, 42.915163660654656, 43.119238476953925, 43.32331329325318, 43.52738810955245, 43.731462925851716, 43.93553774215097, 44.13961255845024, 44.34368737474951, 44.547762191048776, 44.751837007348044, 44.95591182364731, 45.15998663994657, 45.364061456245835, 45.568136272545104, 45.77221108884436, 45.97628590514363, 46.180360721442895, 46.38443553774215, 46.58851035404143, 46.7925851703407, 46.996659986639955, 47.20073480293922, 47.40480961923849, 47.608884435537746, 47.812959251837015, 48.01703406813628, 48.22110888443554, 48.425183700734806, 48.62925851703409, 48.83333333333334])
+              .range(['#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf4ff', '#f6fcf4ff', '#f6fcf4ff', '#f6fcf3ff', '#f5fcf3ff', '#f5fcf3ff', '#f5fbf2ff', '#f5fbf2ff', '#f4fbf2ff', '#f4fbf1ff', '#f4fbf1ff', '#f3fbf1ff', '#f3fbf0ff', '#f3fbf0ff', '#f3fbf0ff', '#f2faefff', '#f2faefff', '#f2faefff', '#f1faeeff', '#f1faeeff', '#f1faeeff', '#f1faedff', '#f0faedff', '#f0faedff', '#f0f9ecff', '#eff9ecff', '#eff9ecff', '#eff9ebff', '#eef9ebff', '#eef9ebff', '#eef9eaff', '#eef9eaff', '#edf9eaff', '#edf8e9ff', '#edf8e9ff', '#ecf8e9ff', '#ecf8e8ff', '#ecf8e8ff', '#ecf8e8ff', '#ebf8e7ff', '#ebf8e7ff', '#ebf8e7ff', '#eaf7e6ff', '#eaf7e6ff', '#eaf7e6ff', '#eaf7e5ff', '#e9f7e5ff', '#e9f7e5ff', '#e9f7e4ff', '#e8f7e4ff', '#e8f7e4ff', '#e8f6e3ff', '#e8f6e3ff', '#e7f6e3ff', '#e7f6e2ff', '#e7f6e2ff', '#e6f6e2ff', '#e6f6e1ff', '#e6f6e1ff', '#e6f6e1ff', '#e5f5e0ff', '#e5f5e0ff', '#e4f5dfff', '#e4f5dfff', '#e3f5deff', '#e3f4ddff', '#e2f4ddff', '#e2f4dcff', '#e1f4dcff', '#e1f4dbff', '#e0f3dbff', '#e0f3daff', '#dff3daff', '#dff3d9ff', '#def3d9ff', '#def2d8ff', '#ddf2d8ff', '#ddf2d7ff', '#dcf2d7ff', '#dcf2d6ff', '#dbf1d6ff', '#dbf1d5ff', '#daf1d5ff', '#daf1d4ff', '#daf1d4ff', '#d9f1d3ff', '#d9f0d3ff', '#d8f0d2ff', '#d8f0d2ff', '#d7f0d1ff', '#d7f0d1ff', '#d6efd0ff', '#d6efd0ff', '#d5efcfff', '#d5efcfff', '#d4efceff', '#d4eeceff', '#d3eecdff', '#d3eeccff', '#d2eeccff', '#d2eecbff', '#d1edcbff', '#d1edcaff', '#d0edcaff', '#d0edc9ff', '#cfedc9ff', '#cfecc8ff', '#ceecc8ff', '#ceecc7ff', '#cdecc7ff', '#cdecc6ff', '#ccebc6ff', '#ccebc5ff', '#ccebc5ff', '#cbebc4ff', '#cbebc4ff', '#caebc3ff', '#caeac3ff', '#c9eac2ff', '#c9eac2ff', '#c8eac1ff', '#c8eac1ff', '#c7e9c0ff', '#c7e9c0ff', '#c6e9bfff', '#c5e9beff', '#c5e8beff', '#c4e8bdff', '#c3e8bdff', '#c3e8bcff', '#c2e7bbff', '#c2e7bbff', '#c1e7baff', '#c0e7baff', '#c0e6b9ff', '#bfe6b8ff', '#bfe6b8ff', '#bee5b7ff', '#bde5b7ff', '#bde5b6ff', '#bce5b5ff', '#bce4b5ff', '#bbe4b4ff', '#bae4b4ff', '#bae4b3ff', '#b9e3b2ff', '#b8e3b2ff', '#b8e3b1ff', '#b7e3b1ff', '#b7e2b0ff', '#b6e2afff', '#b5e2afff', '#b5e2aeff', '#b4e1aeff', '#b4e1adff', '#b3e1acff', '#b2e1acff', '#b2e0abff', '#b1e0abff', '#b0e0aaff', '#b0e0a9ff', '#afdfa9ff', '#afdfa8ff', '#aedfa8ff', '#addfa7ff', '#addea6ff', '#acdea6ff', '#acdea5ff', '#abdea5ff', '#aadda4ff', '#aadda4ff', '#a9dda3ff', '#a9dca2ff', '#a8dca2ff', '#a7dca1ff', '#a7dca1ff', '#a6dba0ff', '#a5db9fff', '#a5db9fff', '#a4db9eff', '#a4da9eff', '#a3da9dff', '#a2da9cff', '#a2da9cff', '#a1d99bff', '#a0d99bff', '#a0d99aff', '#9fd899ff', '#9ed899ff', '#9ed898ff', '#9dd798ff', '#9cd797ff', '#9bd796ff', '#9bd696ff', '#9ad695ff', '#99d695ff', '#99d594ff', '#98d593ff', '#97d593ff', '#96d492ff', '#96d492ff', '#95d491ff', '#94d390ff', '#93d390ff', '#93d38fff', '#92d28fff', '#91d28eff', '#91d28dff', '#90d18dff', '#8fd18cff', '#8ed18cff', '#8ed08bff', '#8dd08bff', '#8cd08aff', '#8bcf89ff', '#8bcf89ff', '#8acf88ff', '#89ce88ff', '#89ce87ff', '#88ce86ff', '#87cd86ff', '#86cd85ff', '#86cd85ff', '#85cc84ff', '#84cc83ff', '#84cc83ff', '#83cb82ff', '#82cb82ff', '#81cb81ff', '#81ca80ff', '#80ca80ff', '#7fca7fff', '#7ec97fff', '#7ec97eff', '#7dc87dff', '#7cc87dff', '#7cc87cff', '#7bc77cff', '#7ac77bff', '#79c77aff', '#79c67aff', '#78c679ff', '#77c679ff', '#76c578ff', '#76c577ff', '#75c577ff', '#74c476ff', '#74c476ff', '#73c475ff', '#72c375ff', '#71c375ff', '#70c274ff', '#6fc274ff', '#6fc273ff', '#6ec173ff', '#6dc173ff', '#6cc072ff', '#6bc072ff', '#6bc071ff', '#6abf71ff', '#69bf71ff', '#68be70ff', '#67be70ff', '#66be6fff', '#66bd6fff', '#65bd6fff', '#64bc6eff', '#63bc6eff', '#62bc6dff', '#61bb6dff', '#61bb6dff', '#60ba6cff', '#5fba6cff', '#5eba6bff', '#5db96bff', '#5db96aff', '#5cb86aff', '#5bb86aff', '#5ab869ff', '#59b769ff', '#58b768ff', '#58b668ff', '#57b668ff', '#56b667ff', '#55b567ff', '#54b566ff', '#54b466ff', '#53b466ff', '#52b465ff', '#51b365ff', '#50b364ff', '#4fb264ff', '#4fb264ff', '#4eb263ff', '#4db163ff', '#4cb162ff', '#4bb062ff', '#4bb062ff', '#4ab061ff', '#49af61ff', '#48af60ff', '#47ae60ff', '#46ae60ff', '#46ae5fff', '#45ad5fff', '#44ad5eff', '#43ac5eff', '#42ac5eff', '#41ac5dff', '#41ab5dff', '#40ab5cff', '#40aa5cff', '#3faa5cff', '#3fa95bff', '#3ea95bff', '#3ea85aff', '#3da85aff', '#3da75aff', '#3ca659ff', '#3ca659ff', '#3ba559ff', '#3ba558ff', '#3aa458ff', '#3aa457ff', '#39a357ff', '#39a357ff', '#38a256ff', '#38a256ff', '#38a155ff', '#37a155ff', '#37a055ff', '#36a054ff', '#369f54ff', '#359f54ff', '#359e53ff', '#349e53ff', '#349d52ff', '#339d52ff', '#339c52ff', '#329c51ff', '#329b51ff', '#319b50ff', '#319a50ff', '#309a50ff', '#30994fff', '#2f994fff', '#2f984fff', '#2e984eff', '#2e974eff', '#2d974dff', '#2d964dff', '#2c954dff', '#2c954cff', '#2b944cff', '#2b944bff', '#2a934bff', '#2a934bff', '#2a924aff', '#29924aff', '#29914aff', '#289149ff', '#289049ff', '#279048ff', '#278f48ff', '#268f48ff', '#268e47ff', '#258e47ff', '#258d46ff', '#248d46ff', '#248c46ff', '#238c45ff', '#238b45ff', '#228b44ff', '#228a44ff', '#218a44ff', '#218943ff', '#208943ff', '#1f8842ff', '#1f8842ff', '#1e8742ff', '#1e8741ff', '#1d8641ff', '#1d8640ff', '#1c8540ff', '#1b8540ff', '#1b843fff', '#1a843fff', '#1a833eff', '#19833eff', '#19823eff', '#18823dff', '#18823dff', '#17813cff', '#16813cff', '#16803cff', '#15803bff', '#157f3bff', '#147f3aff', '#147e3aff', '#137e3aff', '#127d39ff', '#127d39ff', '#117c38ff', '#117c38ff', '#107b38ff', '#107b37ff', '#0f7a37ff', '#0e7a36ff', '#0e7936ff', '#0d7936ff', '#0d7835ff', '#0c7835ff', '#0c7734ff', '#0b7734ff', '#0b7634ff', '#0a7633ff', '#097533ff', '#097532ff', '#087432ff', '#087432ff', '#077431ff', '#077331ff', '#067330ff', '#057230ff', '#057230ff', '#04712fff', '#04712fff', '#03702eff', '#03702eff', '#026f2eff', '#026f2dff', '#016e2dff', '#006e2cff', '#006d2cff', '#006d2cff', '#006c2bff', '#006b2bff', '#006b2bff', '#006a2aff', '#00692aff', '#00692aff', '#00682aff', '#006729ff', '#006729ff', '#006629ff', '#006529ff', '#006528ff', '#006428ff', '#006328ff', '#006327ff', '#006227ff', '#006127ff', '#006127ff', '#006026ff', '#005f26ff', '#005f26ff', '#005e26ff', '#005e25ff', '#005d25ff', '#005c25ff', '#005c24ff', '#005b24ff', '#005a24ff', '#005a24ff', '#005923ff', '#005823ff', '#005823ff', '#005723ff', '#005622ff', '#005622ff', '#005522ff', '#005421ff', '#005421ff', '#005321ff', '#005221ff', '#005220ff', '#005120ff', '#005020ff', '#005020ff', '#004f1fff', '#004e1fff', '#004e1fff', '#004d1eff', '#004c1eff', '#004c1eff', '#004b1eff', '#004a1dff', '#004a1dff', '#00491dff', '#00481dff', '#00481cff', '#00471cff', '#00461cff', '#00461bff', '#00451bff', '#00441bff', '#00441bff']);
+    
+
+    color_map_15af3dd53dd9106282d9d1d55983c1b5.x = d3.scale.linear()
+              .domain([-53.0, 48.83333333333334])
+              .range([0, 450 - 50]);
+
+    color_map_15af3dd53dd9106282d9d1d55983c1b5.legend = L.control({position: 'topright'});
+    color_map_15af3dd53dd9106282d9d1d55983c1b5.legend.onAdd = function (map) {var div = L.DomUtil.create('div', 'legend'); return div};
+    color_map_15af3dd53dd9106282d9d1d55983c1b5.legend.addTo(map_c74b91964764c7d23c15611c08e6b0ca);
+
+    color_map_15af3dd53dd9106282d9d1d55983c1b5.xAxis = d3.svg.axis()
+        .scale(color_map_15af3dd53dd9106282d9d1d55983c1b5.x)
+        .orient("top")
+        .tickSize(1)
+        .tickValues([-53.0, -40.27083333333333, -27.541666666666664, -14.8125, -2.0833333333333286, 10.645833333333343, 23.375, 36.10416666666667, 48.83333333333334]);
+
+    color_map_15af3dd53dd9106282d9d1d55983c1b5.svg = d3.select(".legend.leaflet-control").append("svg")
+        .attr("id", 'legend')
+        .attr("width", 450)
+        .attr("height", 40);
+
+    color_map_15af3dd53dd9106282d9d1d55983c1b5.g = color_map_15af3dd53dd9106282d9d1d55983c1b5.svg.append("g")
+        .attr("class", "key")
+        .attr("fill", "black")
+        .attr("transform", "translate(25,16)");
+
+    color_map_15af3dd53dd9106282d9d1d55983c1b5.g.selectAll("rect")
+        .data(color_map_15af3dd53dd9106282d9d1d55983c1b5.color.range().map(function(d, i) {
+          return {
+            x0: i ? color_map_15af3dd53dd9106282d9d1d55983c1b5.x(color_map_15af3dd53dd9106282d9d1d55983c1b5.color.domain()[i - 1]) : color_map_15af3dd53dd9106282d9d1d55983c1b5.x.range()[0],
+            x1: i < color_map_15af3dd53dd9106282d9d1d55983c1b5.color.domain().length ? color_map_15af3dd53dd9106282d9d1d55983c1b5.x(color_map_15af3dd53dd9106282d9d1d55983c1b5.color.domain()[i]) : color_map_15af3dd53dd9106282d9d1d55983c1b5.x.range()[1],
+            z: d
+          };
+        }))
+      .enter().append("rect")
+        .attr("height", 40 - 30)
+        .attr("x", function(d) { return d.x0; })
+        .attr("width", function(d) { return d.x1 - d.x0; })
+        .style("fill", function(d) { return d.z; });
+
+    color_map_15af3dd53dd9106282d9d1d55983c1b5.g.call(color_map_15af3dd53dd9106282d9d1d55983c1b5.xAxis).append("text")
+        .attr("class", "caption")
+        .attr("y", 21)
+        .attr("fill", "black")
+        .text("Average Gross Profit %");
+    
+            var circle_marker_8140241f606f34184f41ef475c7e63f3 = L.circleMarker(
+                [51.66985899551141, -1.282154987960216],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#04712fff", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 1}
+            ).addTo(map_c74b91964764c7d23c15611c08e6b0ca);
+        
+    
+        var popup_3a7d508da87f475d4fc94f0e882302e2 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_971d6110795722d18fa49c27aa8b24be = $(`<div id="html_971d6110795722d18fa49c27aa8b24be" style="width: 100.0%; height: 100.0%;">         <b>Market:</b> Abingdon <br>         <b>Q4 Sales (£):</b> £3,497<br>         <b>Q4 Profit (£):</b> £813<br>         <b>Average Gross Profit %:</b> 34.50         </div>`)[0];
+                popup_3a7d508da87f475d4fc94f0e882302e2.setContent(html_971d6110795722d18fa49c27aa8b24be);
+            
+        
+
+        circle_marker_8140241f606f34184f41ef475c7e63f3.bindPopup(popup_3a7d508da87f475d4fc94f0e882302e2)
+        ;
+
+        
+    
+    
+            circle_marker_8140241f606f34184f41ef475c7e63f3.bindTooltip(
+                `<div>
+                     
+        <b>Market:</b> Abingdon <br>
+        <b>Q4 Sales (£):</b> 3,497<br>
+        <b>Q4 Profit (£):</b> 813<br>
+        <b>Average Gross Profit %:</b> 34.50
+        
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_15468a1a8487a5b98d927e16d5074f27 = L.circleMarker(
+                [51.45938999534068, -2.5835347888046973],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#36a054ff", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 1}
+            ).addTo(map_c74b91964764c7d23c15611c08e6b0ca);
+        
+    
+        var popup_9d76098a776ac4add3b99065b647925e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b4e8efdebdd826129481499e7d31ca1d = $(`<div id="html_b4e8efdebdd826129481499e7d31ca1d" style="width: 100.0%; height: 100.0%;">         <b>Market:</b> Bristol<br>         <b>Q4 Sales (£):</b> £5,931<br>         <b>Q4 Profit (£):</b> £905<br>         <b>Average Gross Profit %:</b> 15.10         </div>`)[0];
+                popup_9d76098a776ac4add3b99065b647925e.setContent(html_b4e8efdebdd826129481499e7d31ca1d);
+            
+        
+
+        circle_marker_15468a1a8487a5b98d927e16d5074f27.bindPopup(popup_9d76098a776ac4add3b99065b647925e)
+        ;
+
+        
+    
+    
+            circle_marker_15468a1a8487a5b98d927e16d5074f27.bindTooltip(
+                `<div>
+                     
+        <b>Market:</b> Bristol<br>
+        <b>Q4 Sales (£):</b> 5,931<br>
+        <b>Q4 Profit (£):</b> 905<br>
+        <b>Average Gross Profit %:</b> 15.10
+        
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dad926046c7a4858d5cb8d76220ac170 = L.circleMarker(
+                [51.46725199535523, -0.9736452479128536],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#17813cff", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 1}
+            ).addTo(map_c74b91964764c7d23c15611c08e6b0ca);
+        
+    
+        var popup_4d91fc4d77bcb2df7314f3cd398acc8a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_13dcdbac223de05615b967ab969d660c = $(`<div id="html_13dcdbac223de05615b967ab969d660c" style="width: 100.0%; height: 100.0%;">         <b>Market:</b> Caversham<br>         <b>Q4 Sales (£):</b> £2,852<br>         <b>Q4 Profit (£):</b> £618<br>         <b>Average Gross Profit %:</b> 27.75         </div>`)[0];
+                popup_4d91fc4d77bcb2df7314f3cd398acc8a.setContent(html_13dcdbac223de05615b967ab969d660c);
+            
+        
+
+        circle_marker_dad926046c7a4858d5cb8d76220ac170.bindPopup(popup_4d91fc4d77bcb2df7314f3cd398acc8a)
+        ;
+
+        
+    
+    
+            circle_marker_dad926046c7a4858d5cb8d76220ac170.bindTooltip(
+                `<div>
+                     
+        <b>Market:</b> Caversham<br>
+        <b>Q4 Sales (£):</b> 2,852<br>
+        <b>Q4 Profit (£):</b> 618<br>
+        <b>Average Gross Profit %:</b> 27.75
+        
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8a23d3f7b8691db619721b00e3b6d674 = L.circleMarker(
+                [51.89912899569955, -2.0781142882852346],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ccebc5ff", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 1}
+            ).addTo(map_c74b91964764c7d23c15611c08e6b0ca);
+        
+    
+        var popup_a2be6d080019844d5ef09b468b791618 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_08d69a192ed307bca5be0156b5830336 = $(`<div id="html_08d69a192ed307bca5be0156b5830336" style="width: 100.0%; height: 100.0%;">         <b>Market:</b> Cheltenham<br>         <b>Q4 Sales (£):</b> £1,148<br>         <b>Q4 Profit (£):</b> £-289<br>         <b>Average Gross Profit %:</b> -29.33         </div>`)[0];
+                popup_a2be6d080019844d5ef09b468b791618.setContent(html_08d69a192ed307bca5be0156b5830336);
+            
+        
+
+        circle_marker_8a23d3f7b8691db619721b00e3b6d674.bindPopup(popup_a2be6d080019844d5ef09b468b791618)
+        ;
+
+        
+    
+    
+            circle_marker_8a23d3f7b8691db619721b00e3b6d674.bindTooltip(
+                `<div>
+                     
+        <b>Market:</b> Cheltenham<br>
+        <b>Q4 Sales (£):</b> 1,148<br>
+        <b>Q4 Profit (£):</b> -289<br>
+        <b>Average Gross Profit %:</b> -29.33
+        
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_622b7a93e69531d43a616d00aa031e23 = L.circleMarker(
+                [51.94149999573021, -1.54612518795982],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f7fcf5ff", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 1}
+            ).addTo(map_c74b91964764c7d23c15611c08e6b0ca);
+        
+    
+        var popup_afa38d8361bcaaf7d2b4976781b7a1b5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0a07fb10235ad9e4eeb048bd0df6429b = $(`<div id="html_0a07fb10235ad9e4eeb048bd0df6429b" style="width: 100.0%; height: 100.0%;">         <b>Market:</b> Chipping Norton<br>         <b>Q4 Sales (£):</b> £360<br>         <b>Q4 Profit (£):</b> £-194<br>         <b>Average Gross Profit %:</b> -53.00         </div>`)[0];
+                popup_afa38d8361bcaaf7d2b4976781b7a1b5.setContent(html_0a07fb10235ad9e4eeb048bd0df6429b);
+            
+        
+
+        circle_marker_622b7a93e69531d43a616d00aa031e23.bindPopup(popup_afa38d8361bcaaf7d2b4976781b7a1b5)
+        ;
+
+        
+    
+    
+            circle_marker_622b7a93e69531d43a616d00aa031e23.bindTooltip(
+                `<div>
+                     
+        <b>Market:</b> Chipping Norton<br>
+        <b>Q4 Sales (£):</b> 360<br>
+        <b>Q4 Profit (£):</b> -194<br>
+        <b>Average Gross Profit %:</b> -53.00
+        
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_82ac09eb0306581afa1b581136a6d1db = L.circleMarker(
+                [51.71700199554959, -1.9661967883118436],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#03702fff", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 1}
+            ).addTo(map_c74b91964764c7d23c15611c08e6b0ca);
+        
+    
+        var popup_a444fd2ea02aceea8e7ff8dcc823aa3e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8a9604e110e0f0525615e7a43eb7f838 = $(`<div id="html_8a9604e110e0f0525615e7a43eb7f838" style="width: 100.0%; height: 100.0%;">         <b>Market:</b> Cirencester<br>         <b>Q4 Sales (£):</b> £2,597<br>         <b>Q4 Profit (£):</b> £964<br>         <b>Average Gross Profit %:</b> 34.67         </div>`)[0];
+                popup_a444fd2ea02aceea8e7ff8dcc823aa3e.setContent(html_8a9604e110e0f0525615e7a43eb7f838);
+            
+        
+
+        circle_marker_82ac09eb0306581afa1b581136a6d1db.bindPopup(popup_a444fd2ea02aceea8e7ff8dcc823aa3e)
+        ;
+
+        
+    
+    
+            circle_marker_82ac09eb0306581afa1b581136a6d1db.bindTooltip(
+                `<div>
+                     
+        <b>Market:</b> Cirencester<br>
+        <b>Q4 Sales (£):</b> 2,597<br>
+        <b>Q4 Profit (£):</b> 964<br>
+        <b>Average Gross Profit %:</b> 34.67
+        
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_935523297f82efbb369270fdd0dcc009 = L.circleMarker(
+                [51.86555999567312, -2.245763488401342],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#def2d8ff", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 1}
+            ).addTo(map_c74b91964764c7d23c15611c08e6b0ca);
+        
+    
+        var popup_787ef39334b11b50f9baa30fe13fc3e3 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_fe5ac8a73b61be1bebeefa3136111f88 = $(`<div id="html_fe5ac8a73b61be1bebeefa3136111f88" style="width: 100.0%; height: 100.0%;">         <b>Market:</b> Gloucester<br>         <b>Q4 Sales (£):</b> £1,152<br>         <b>Q4 Profit (£):</b> £-306<br>         <b>Average Gross Profit %:</b> -37.00         </div>`)[0];
+                popup_787ef39334b11b50f9baa30fe13fc3e3.setContent(html_fe5ac8a73b61be1bebeefa3136111f88);
+            
+        
+
+        circle_marker_935523297f82efbb369270fdd0dcc009.bindPopup(popup_787ef39334b11b50f9baa30fe13fc3e3)
+        ;
+
+        
+    
+    
+            circle_marker_935523297f82efbb369270fdd0dcc009.bindTooltip(
+                `<div>
+                     
+        <b>Market:</b> Gloucester<br>
+        <b>Q4 Sales (£):</b> 1,152<br>
+        <b>Q4 Profit (£):</b> -306<br>
+        <b>Average Gross Profit %:</b> -37.00
+        
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ecd313532406bb9c31c26bb8f5406db6 = L.circleMarker(
+                [51.759470995582504, -1.2126811878758084],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#36a054ff", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 1}
+            ).addTo(map_c74b91964764c7d23c15611c08e6b0ca);
+        
+    
+        var popup_ca5e549bf9c21eef2af9a73e161afd2b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_61660d0e582d204987452df495ff15ff = $(`<div id="html_61660d0e582d204987452df495ff15ff" style="width: 100.0%; height: 100.0%;">         <b>Market:</b> Headington<br>         <b>Q4 Sales (£):</b> £6,367<br>         <b>Q4 Profit (£):</b> £964<br>         <b>Average Gross Profit %:</b> 15.20         </div>`)[0];
+                popup_ca5e549bf9c21eef2af9a73e161afd2b.setContent(html_61660d0e582d204987452df495ff15ff);
+            
+        
+
+        circle_marker_ecd313532406bb9c31c26bb8f5406db6.bindPopup(popup_ca5e549bf9c21eef2af9a73e161afd2b)
+        ;
+
+        
+    
+    
+            circle_marker_ecd313532406bb9c31c26bb8f5406db6.bindTooltip(
+                `<div>
+                     
+        <b>Market:</b> Headington<br>
+        <b>Q4 Sales (£):</b> 6,367<br>
+        <b>Q4 Profit (£):</b> 964<br>
+        <b>Average Gross Profit %:</b> 15.20
+        
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ab02609a42b8160d6f838ee351d1abf8 = L.circleMarker(
+                [51.400873995300685, -1.3226265881262118],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00682aff", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 1}
+            ).addTo(map_c74b91964764c7d23c15611c08e6b0ca);
+        
+    
+        var popup_9d693ba9f858ec42fa0669fd060e054c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2b733331b2f02f8446e79bda823c534e = $(`<div id="html_2b733331b2f02f8446e79bda823c534e" style="width: 100.0%; height: 100.0%;">         <b>Market:</b> Newbury<br>         <b>Q4 Sales (£):</b> £1,964<br>         <b>Q4 Profit (£):</b> £745<br>         <b>Average Gross Profit %:</b> 37.50         </div>`)[0];
+                popup_9d693ba9f858ec42fa0669fd060e054c.setContent(html_2b733331b2f02f8446e79bda823c534e);
+            
+        
+
+        circle_marker_ab02609a42b8160d6f838ee351d1abf8.bindPopup(popup_9d693ba9f858ec42fa0669fd060e054c)
+        ;
+
+        
+    
+    
+            circle_marker_ab02609a42b8160d6f838ee351d1abf8.bindTooltip(
+                `<div>
+                     
+        <b>Market:</b> Newbury<br>
+        <b>Q4 Sales (£):</b> 1,964<br>
+        <b>Q4 Profit (£):</b> 745<br>
+        <b>Average Gross Profit %:</b> 37.50
+        
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_857350ca457bae4873eed28f0ba966c1 = L.circleMarker(
+                [51.45826699534828, -0.9785390379202522],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2c954cff", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 1}
+            ).addTo(map_c74b91964764c7d23c15611c08e6b0ca);
+        
+    
+        var popup_8d46a611b0a1d1e827e7a6387a8b863c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ba253da693007ded3f7642abdb463451 = $(`<div id="html_ba253da693007ded3f7642abdb463451" style="width: 100.0%; height: 100.0%;">         <b>Market:</b> Reading<br>         <b>Q4 Sales (£):</b> £1,363<br>         <b>Q4 Profit (£):</b> £280<br>         <b>Average Gross Profit %:</b> 19.50         </div>`)[0];
+                popup_8d46a611b0a1d1e827e7a6387a8b863c.setContent(html_ba253da693007ded3f7642abdb463451);
+            
+        
+
+        circle_marker_857350ca457bae4873eed28f0ba966c1.bindPopup(popup_8d46a611b0a1d1e827e7a6387a8b863c)
+        ;
+
+        
+    
+    
+            circle_marker_857350ca457bae4873eed28f0ba966c1.bindTooltip(
+                `<div>
+                     
+        <b>Market:</b> Reading<br>
+        <b>Q4 Sales (£):</b> 1,363<br>
+        <b>Q4 Profit (£):</b> 280<br>
+        <b>Average Gross Profit %:</b> 19.50
+        
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9f3b6ff18845306d337a13ad27e459a7 = L.circleMarker(
+                [51.93026299572233, -1.7233501880648077],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8dd08aff", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 1}
+            ).addTo(map_c74b91964764c7d23c15611c08e6b0ca);
+        
+    
+        var popup_0640f36c56c92c8ef9b96b6732aaa75d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_77572e73da5229c74e173b44800f0502 = $(`<div id="html_77572e73da5229c74e173b44800f0502" style="width: 100.0%; height: 100.0%;">         <b>Market:</b> Stow Market<br>         <b>Q4 Sales (£):</b> £1,735<br>         <b>Q4 Profit (£):</b> £-50<br>         <b>Average Gross Profit %:</b> -9.00         </div>`)[0];
+                popup_0640f36c56c92c8ef9b96b6732aaa75d.setContent(html_77572e73da5229c74e173b44800f0502);
+            
+        
+
+        circle_marker_9f3b6ff18845306d337a13ad27e459a7.bindPopup(popup_0640f36c56c92c8ef9b96b6732aaa75d)
+        ;
+
+        
+    
+    
+            circle_marker_9f3b6ff18845306d337a13ad27e459a7.bindTooltip(
+                `<div>
+                     
+        <b>Market:</b> Stow Market<br>
+        <b>Q4 Sales (£):</b> 1,735<br>
+        <b>Q4 Profit (£):</b> -50<br>
+        <b>Average Gross Profit %:</b> -9.00
+        
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cdd97570965ee00dd656b4268ef399fd = L.circleMarker(
+                [51.74454599557305, -2.2156599884434054],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00441bff", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 1}
+            ).addTo(map_c74b91964764c7d23c15611c08e6b0ca);
+        
+    
+        var popup_338053e8ddf02a6f6d36a383aea851ec = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_15e89485802e5e46396fa367dd134a54 = $(`<div id="html_15e89485802e5e46396fa367dd134a54" style="width: 100.0%; height: 100.0%;">         <b>Market:</b> Stroud<br>         <b>Q4 Sales (£):</b> £28,291<br>         <b>Q4 Profit (£):</b> £11,870<br>         <b>Average Gross Profit %:</b> 48.83         </div>`)[0];
+                popup_338053e8ddf02a6f6d36a383aea851ec.setContent(html_15e89485802e5e46396fa367dd134a54);
+            
+        
+
+        circle_marker_cdd97570965ee00dd656b4268ef399fd.bindPopup(popup_338053e8ddf02a6f6d36a383aea851ec)
+        ;
+
+        
+    
+    
+            circle_marker_cdd97570965ee00dd656b4268ef399fd.bindTooltip(
+                `<div>
+                     
+        <b>Market:</b> Stroud<br>
+        <b>Q4 Sales (£):</b> 28,291<br>
+        <b>Q4 Profit (£):</b> 11,870<br>
+        <b>Average Gross Profit %:</b> 48.83
+        
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_48bbde8200a36be3175187801bff5b97 = L.circleMarker(
+                [51.55871099542202, -1.8021890883003675],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#005421ff", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 1}
+            ).addTo(map_c74b91964764c7d23c15611c08e6b0ca);
+        
+    
+        var popup_3f679c5041d184053c9401ec8c93da34 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c8ff8d1ec34b74ffde1bc8045c2d5ea9 = $(`<div id="html_c8ff8d1ec34b74ffde1bc8045c2d5ea9" style="width: 100.0%; height: 100.0%;">         <b>Market:</b> Swindon Outlet<br>         <b>Q4 Sales (£):</b> £30,713<br>         <b>Q4 Profit (£):</b> £13,795<br>         <b>Average Gross Profit %:</b> 43.92         </div>`)[0];
+                popup_3f679c5041d184053c9401ec8c93da34.setContent(html_c8ff8d1ec34b74ffde1bc8045c2d5ea9);
+            
+        
+
+        circle_marker_48bbde8200a36be3175187801bff5b97.bindPopup(popup_3f679c5041d184053c9401ec8c93da34)
+        ;
+
+        
+    
+    
+            circle_marker_48bbde8200a36be3175187801bff5b97.bindTooltip(
+                `<div>
+                     
+        <b>Market:</b> Swindon Outlet<br>
+        <b>Q4 Sales (£):</b> 30,713<br>
+        <b>Q4 Profit (£):</b> 13,795<br>
+        <b>Average Gross Profit %:</b> 43.92
+        
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f27c71448d7f5f54c41cdd517c39769a = L.circleMarker(
+                [51.564784995426955, -1.7699335882792735],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#40ab5dff", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 1}
+            ).addTo(map_c74b91964764c7d23c15611c08e6b0ca);
+        
+    
+        var popup_2e448024c9ed68b267e85a2539f75bac = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_08bee6c5a51cbf03cbd22d0b6e45f597 = $(`<div id="html_08bee6c5a51cbf03cbd22d0b6e45f597" style="width: 100.0%; height: 100.0%;">         <b>Market:</b> Swindon Town<br>         <b>Q4 Sales (£):</b> £10,385<br>         <b>Q4 Profit (£):</b> £1,513<br>         <b>Average Gross Profit %:</b> 10.82         </div>`)[0];
+                popup_2e448024c9ed68b267e85a2539f75bac.setContent(html_08bee6c5a51cbf03cbd22d0b6e45f597);
+            
+        
+
+        circle_marker_f27c71448d7f5f54c41cdd517c39769a.bindPopup(popup_2e448024c9ed68b267e85a2539f75bac)
+        ;
+
+        
+    
+    
+            circle_marker_f27c71448d7f5f54c41cdd517c39769a.bindTooltip(
+                `<div>
+                     
+        <b>Market:</b> Swindon Town<br>
+        <b>Q4 Sales (£):</b> 10,385<br>
+        <b>Q4 Profit (£):</b> 1,513<br>
+        <b>Average Gross Profit %:</b> 10.82
+        
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_eefcbce4237b095fe701201ae5cdd290 = L.circleMarker(
+                [51.06146299504207, -1.3089960883050402],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#147f3aff", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 1}
+            ).addTo(map_c74b91964764c7d23c15611c08e6b0ca);
+        
+    
+        var popup_67436d87f25d77694674a8cc62459042 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f54fd6c869c4ac9180c23eaecad656c7 = $(`<div id="html_f54fd6c869c4ac9180c23eaecad656c7" style="width: 100.0%; height: 100.0%;">         <b>Market:</b> Winchester <br>         <b>Q4 Sales (£):</b> £3,910<br>         <b>Q4 Profit (£):</b> £1,114<br>         <b>Average Gross Profit %:</b> 28.60         </div>`)[0];
+                popup_67436d87f25d77694674a8cc62459042.setContent(html_f54fd6c869c4ac9180c23eaecad656c7);
+            
+        
+
+        circle_marker_eefcbce4237b095fe701201ae5cdd290.bindPopup(popup_67436d87f25d77694674a8cc62459042)
+        ;
+
+        
+    
+    
+            circle_marker_eefcbce4237b095fe701201ae5cdd290.bindTooltip(
+                `<div>
+                     
+        <b>Market:</b> Winchester <br>
+        <b>Q4 Sales (£):</b> 3,910<br>
+        <b>Q4 Profit (£):</b> 1,114<br>
+        <b>Average Gross Profit %:</b> 28.60
+        
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f68cb4b6034e3eb49cb59a42c5210081 = L.circleMarker(
+                [51.78458199560292, -1.4852486880080664],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#57b668ff", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 1}
+            ).addTo(map_c74b91964764c7d23c15611c08e6b0ca);
+        
+    
+        var popup_a872afd95b4424846da69984dfe8111a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_961f0b20fa70bf3f7a507417a503ff17 = $(`<div id="html_961f0b20fa70bf3f7a507417a503ff17" style="width: 100.0%; height: 100.0%;">         <b>Market:</b> Witney<br>         <b>Q4 Sales (£):</b> £604<br>         <b>Q4 Profit (£):</b> £32<br>         <b>Average Gross Profit %:</b> 5.00         </div>`)[0];
+                popup_a872afd95b4424846da69984dfe8111a.setContent(html_961f0b20fa70bf3f7a507417a503ff17);
+            
+        
+
+        circle_marker_f68cb4b6034e3eb49cb59a42c5210081.bindPopup(popup_a872afd95b4424846da69984dfe8111a)
+        ;
+
+        
+    
+    
+            circle_marker_f68cb4b6034e3eb49cb59a42c5210081.bindTooltip(
+                `<div>
+                     
+        <b>Market:</b> Witney<br>
+        <b>Q4 Sales (£):</b> 604<br>
+        <b>Q4 Profit (£):</b> 32<br>
+        <b>Average Gross Profit %:</b> 5.00
+        
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>
